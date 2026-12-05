@@ -35,10 +35,52 @@ class ClienteDAO{
 
 // BAJAS
 
+public function eliminarCliente($idCliente){
+    $sql = "DELETE FROM Clientes WHERE id_Cliente = :idCliente";
+
+    $stmt = $this->conexion->prepare($sql);
+    $res = $stmt -> execute([':idCliente' => $idCliente]);
+
+    return $res;
+}
 //CAMBIOS
 
+public function modificarCliente(Cliente $c){
+    $sql = "UPDATE clientes SET
+    nombre = :nombre,
+    primer_ap =:primerAp,
+    segundo_ap = :segundoAp,
+    direccion = :direccion,
+    telefono = :telefono,
+    email = :email,
+    tipo_cliente = :tipoCliente
+    WHERE id_cliente = :idCliente";
+
+    $stmt = $this ->conexion->prepare($sql);
+    $res = $stmt->execute([
+        ':nombre' => $c->getNombre(),
+        ':primerAp' => $c->getPrimerAp(),
+        ':segundoAp' => $c->getSegundoAp(),
+        ':direccion' => $c->getDireccion(),
+        ':telefono' => $c->getTelefono(),
+        ':email' => $c->getEmail(),
+        ':tipoCliente' => $c->getTipoCliente(),
+        ':idCliente' => $c->getIdCliente()
+    ]);
+    return $res;
+}
 //CONSULTAS
 
+public function mostrarCliente(){
+    $sql = "SELECT * FROM clientes";
+
+    $filas = $this->conexion->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+        $clientes = [];
+        foreach ($filas as $fila) {
+            $clientes[] = Alumno::desdeFila($fila);
+        }
+        return $clientes;
+}
 
 
 ?>
