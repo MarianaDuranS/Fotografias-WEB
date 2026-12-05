@@ -16,9 +16,8 @@ class ClienteDAO{
         $sql="INSERT INTO clientes
         (id_cliente, nombre, primer_ap, segundo_ap, direccion, telefono, email, tipoCliente)
         VALUES(:idCliente, :nombre, :primerAp, :segundoAp, :direccion, :telefono, :email, :tipoCliente)";
-    }
 
-    $stmt = $this->conexion->prepare($sql);
+         $stmt = $this->conexion->prepare($sql);
         $res = $stmt->execute([
             ':idCliente' => $c->getIdCliente(),               
             ':nombre' => $c->getNombre(),
@@ -30,10 +29,9 @@ class ClienteDAO{
             ':tipoCliente' => $c->getTipoCliente(),
         ]);
         return $res;
-}
+    }
 
-
-// BAJAS
+    // BAJAS
 
 public function eliminarCliente($idCliente){
     $sql = "DELETE FROM Clientes WHERE id_Cliente = :idCliente";
@@ -81,6 +79,6 @@ public function mostrarCliente(){
         }
         return $clientes;
 }
-
+}
 
 ?>
