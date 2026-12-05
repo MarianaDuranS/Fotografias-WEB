@@ -14,7 +14,7 @@ class ClienteDAO{
     // id_cliente, nombre, primer_ap, segundo_ap, direccion, telefono, email, tipoCliente
     public function agregarCliente(Cliente $c){
         $sql="INSERT INTO clientes
-        (id_cliente, nombre, primer_ap, segundo_ap, direccion, telefono, email, tipoCliente)
+        (id_cliente, nombre, primer_ap, segundo_ap, direccion, telefono, email, tipo_cliente)
         VALUES(:idCliente, :nombre, :primerAp, :segundoAp, :direccion, :telefono, :email, :tipoCliente)";
 
          $stmt = $this->conexion->prepare($sql);
@@ -75,7 +75,7 @@ public function mostrarCliente(){
     $filas = $this->conexion->query($sql)->fetchAll(PDO::FETCH_ASSOC);
         $clientes = [];
         foreach ($filas as $fila) {
-            $clientes[] = Alumno::desdeFila($fila);
+            $clientes[] = clientes::desdeFila($fila);
         }
         return $clientes;
 }
