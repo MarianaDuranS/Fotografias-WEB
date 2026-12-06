@@ -14,6 +14,11 @@ class ConexionBDFotografiasWeb{
                 "mysql:host=$this->host;port=$this->puerto;dbname=$this->bd;charset=utf8mb4",
                 $this->usuario,
                 $this ->password
+
+                [
+                    PDO::ATTR_ERMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_EMULATE_PREPARES=>
+                ]
             );
         }catch(PDOException $e){
             die("ERROR EN LA CONEXION: ".$e->getMessage());
