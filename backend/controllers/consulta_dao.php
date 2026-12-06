@@ -6,7 +6,7 @@
         private $conexion;
 
         public function __construct() {
-        $objetoConexion = new ConexionBDEscuela();
+        $objetoConexion = new ConexionBDFotografiasWeb();
         $this->conexion = $objetoConexion->getConexion();
     }
 
@@ -121,5 +121,6 @@
     public function obtenerPaquetesParaSelect() {
         $sql = "SELECT num_paquete, descripcion, precio FROM paquetes ORDER BY precio ASC";
         return $this->conexion->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+    }
     }
 ?>

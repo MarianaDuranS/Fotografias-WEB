@@ -5,7 +5,7 @@ require_once __DIR__ . '/../models/cliente_model.php';
 
 class ClienteDAO{
     public function __construct() {
-        $objetoConexion = new ConexionBDEscuela();
+        $objetoConexion = new ConexionBDFotografiasWeb();
         $this->conexion = $objetoConexion->getConexion();
     }
 
@@ -34,7 +34,7 @@ class ClienteDAO{
     // BAJAS
 
 public function eliminarCliente($idCliente){
-    $sql = "DELETE FROM Clientes WHERE id_Cliente = :idCliente";
+    $sql = "DELETE FROM clientes WHERE id_Cliente = :idCliente";
 
     $stmt = $this->conexion->prepare($sql);
     $res = $stmt -> execute([':idCliente' => $idCliente]);
@@ -75,7 +75,7 @@ public function mostrarCliente(){
     $filas = $this->conexion->query($sql)->fetchAll(PDO::FETCH_ASSOC);
         $clientes = [];
         foreach ($filas as $fila) {
-            $clientes[] = clientes::desdeFila($fila);
+            $clientes[] = Cliente::desdeFila($fila);
         }
         return $clientes;
 }

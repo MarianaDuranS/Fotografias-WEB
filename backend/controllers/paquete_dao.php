@@ -6,7 +6,7 @@ class PaqueteDAO{
     private $conexion;
 
     public function __construct() {
-        $objetoConexion = new ConexionBDEscuela();
+        $objetoConexion = new ConexionBDFotografiasWeb();
         $this->conexion = $objetoConexion->getConexion();
     }
     //ALTAS

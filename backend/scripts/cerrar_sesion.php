@@ -1,7 +1,7 @@
 <?php
     session_start();
 
-    sesion_unset();
+    session_unset();
 
     session_destroy();
 

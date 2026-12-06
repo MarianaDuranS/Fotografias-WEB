@@ -1,12 +1,12 @@
 <?php
 require_once __DIR__ . '/../config/database/conexion_mysql_fotografias.php';
-require_once __DIR__ . '/../models/Fotografo.php';
+require_once __DIR__ . '/../models/fotografo_model.php';
 
 class FotografoDAO{
     private $conexion;
 
     public function __construct() {
-        $objetoConexion = new ConexionBDEscuela();
+        $objetoConexion = new ConexionBDFotografiasWeb();
         $this->conexion = $objetoConexion->getConexion();
     }
 

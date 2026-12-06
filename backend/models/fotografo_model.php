@@ -1,4 +1,4 @@
-<?phpphp
+<?php
 class Fotografo{
     // id_fotografo, nombre, primer_ap, segundo_ap, telefono, direccion, tipo_fotografo
 

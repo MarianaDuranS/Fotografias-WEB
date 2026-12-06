@@ -12,7 +12,7 @@ class Cliente{
 
     public function __construct($idCliente = null , $nombre = null,
     $primerAp = null, $segundoAp = null, $direccion= null, $telefono = null,
-    $email = null, $tipoCliente){
+    $email = null, $tipoCliente = null){
         $this-> idCliente = $idCliente;
         $this-> nombre = $nombre;
         $this->primerAp = $primerAp;
@@ -32,19 +32,19 @@ class Cliente{
     public function getEmail(){return $this->email;}
     public function getTipoCliente(){return $this->tipoCliente;}
 
-    public setIdCliente($v){$this->idCliente=$v;}
-    public setNombre($v){$this->nombre=$v;}
-    public setPrimerAp($v){$this->primerAp=$v;}
-    public setSegundoAp($v){$this->segundoAp=$v;}
-    public setDireccion($v){$this->direccion=$v;}
-    public setTelefono($v){$this->telefono=$v;}
-    public setEmail($v){$this->email=$v;}
-    public setTipoCliente($v){$this->tipoCliente=$v;}
+    public function setIdCliente($v){$this->idCliente=$v;}
+    public function setNombre($v){$this->nombre=$v;}
+    public function setPrimerAp($v){$this->primerAp=$v;}
+    public function setSegundoAp($v){$this->segundoAp=$v;}
+    public function setDireccion($v){$this->direccion=$v;}
+    public function setTelefono($v){$this->telefono=$v;}
+    public function setEmail($v){$this->email=$v;}
+    public function setTipoCliente($v){$this->tipoCliente=$v;}
 
 
     public static function desdeFila($fila) {
-        return new Cliente($fila['id_Cliente'], $fila['nombre'], $fila['primer_Ap'],
-            $fila['segundo_Ap'], $fila['direccion'], $fila['telefono'], $fila['email'], $fila['tipo_Cliente']);
+        return new Cliente($fila['id_cliente'], $fila['nombre'], $fila['primer_ap'],
+            $fila['segundo_ap'], $fila['direccion'], $fila['telefono'], $fila['email'], $fila['tipo_cliente']);
     }
 
      public static function desdeJson($d) {
