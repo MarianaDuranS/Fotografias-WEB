@@ -79,6 +79,18 @@ public function mostrarCliente(){
         }
         return $clientes;
 }
+public function obtenerClientePorId(){
+    $sql = "SELECT * FROM clientes WHERE id_cliente = :idCliente";
+    
+    $stmt = $this->conexion->prepare($sql);
+    $stmt->execute([':idCliente' => $idCliente]);
+    $fila = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($fila) {
+        return Cliente::desdeFila($fila);
+    }
+    return null;
+}
 }
 
 ?>

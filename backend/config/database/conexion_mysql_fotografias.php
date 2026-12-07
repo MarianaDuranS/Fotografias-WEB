@@ -13,10 +13,10 @@ class ConexionBDFotografiasWeb{
             $this->conexion = new PDO(
                 "mysql:host=$this->host;port=$this->puerto;dbname=$this->bd;charset=utf8mb4",
                 $this->usuario,
-                $this ->password
+                $this ->password,
 
                 [
-                    PDO::ATTR_ERMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_EMULATE_PREPARES=>false
                 ]
             );
