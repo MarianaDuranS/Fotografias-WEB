@@ -5,7 +5,7 @@
 
     session_destroy();
 
-    header('location:../../frontend/login.php');
+    header('location: ../../frontend/public/login.php');
     exit();
 
 ?>

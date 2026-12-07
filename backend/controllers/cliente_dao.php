@@ -16,7 +16,7 @@ class ClienteDAO{
     public function agregarCliente(Cliente $c){
         $sql="INSERT INTO clientes
         (nombre, primer_ap, segundo_ap, direccion, telefono, email, tipo_cliente)
-        VALUES(:idCliente, :nombre, :primerAp, :segundoAp, :direccion, :telefono, :email, :tipoCliente)";
+        VALUES(:nombre, :primerAp, :segundoAp, :direccion, :telefono, :email, :tipoCliente)";
 
          $stmt = $this->conexion->prepare($sql);
         $res = $stmt->execute([              
