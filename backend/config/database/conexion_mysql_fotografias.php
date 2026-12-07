@@ -17,7 +17,7 @@ class ConexionBDFotografiasWeb{
 
                 [
                     PDO::ATTR_ERMODE => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_EMULATE_PREPARES=>
+                    PDO::ATTR_EMULATE_PREPARES=>false
                 ]
             );
         }catch(PDOException $e){
