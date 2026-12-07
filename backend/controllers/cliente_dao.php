@@ -4,6 +4,7 @@ require_once __DIR__ . '/../config/database/conexion_mysql_fotografias.php';
 require_once __DIR__ . '/../models/cliente_model.php';
 
 class ClienteDAO{
+    private $conexion;
     public function __construct() {
         $objetoConexion = new ConexionBDFotografiasWeb();
         $this->conexion = $objetoConexion->getConexion();
@@ -14,12 +15,11 @@ class ClienteDAO{
     // id_cliente, nombre, primer_ap, segundo_ap, direccion, telefono, email, tipoCliente
     public function agregarCliente(Cliente $c){
         $sql="INSERT INTO clientes
-        (id_cliente, nombre, primer_ap, segundo_ap, direccion, telefono, email, tipo_cliente)
+        (nombre, primer_ap, segundo_ap, direccion, telefono, email, tipo_cliente)
         VALUES(:idCliente, :nombre, :primerAp, :segundoAp, :direccion, :telefono, :email, :tipoCliente)";
 
          $stmt = $this->conexion->prepare($sql);
-        $res = $stmt->execute([
-            ':idCliente' => $c->getIdCliente(),               
+        $res = $stmt->execute([              
             ':nombre' => $c->getNombre(),
             ':primerAp' => $c->getPrimerAp(),
             ':segundoAp' => $c->getSegundoAp(),
@@ -34,7 +34,7 @@ class ClienteDAO{
     // BAJAS
 
 public function eliminarCliente($idCliente){
-    $sql = "DELETE FROM clientes WHERE id_Cliente = :idCliente";
+    $sql = "DELETE FROM clientes WHERE id_cliente = :idCliente";
 
     $stmt = $this->conexion->prepare($sql);
     $res = $stmt -> execute([':idCliente' => $idCliente]);
