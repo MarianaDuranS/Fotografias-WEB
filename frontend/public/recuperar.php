@@ -10,7 +10,7 @@
         <nav>
             <ul>
                 <li><a href="../index.html">Inicio</a></li>
-                <li><a href="./login.html">Iniciar sesión</a></li>
+                <li><a href="./login.php">Iniciar sesión</a></li>
             </ul>
         </nav>
     </header>
@@ -38,7 +38,7 @@
         </form>
 
         <p class="form-footer">
-            ¿Recordaste tu contraseña? <a href="./login.html">Volver al login</a>
+            ¿Recordaste tu contraseña? <a href="./login.php">Volver al login</a>
         </p>
     </div>
 
