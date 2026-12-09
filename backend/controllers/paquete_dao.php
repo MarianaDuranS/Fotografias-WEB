@@ -22,7 +22,7 @@ class PaqueteDAO{
             ':precio'      => $p->getPrecio()
         ]);
 
-        return $res ? $this->conexion->lastInsertId() : false;
+        return $res;
     }
     //BAJAS
     public function eliminarPaquete($numPaquete){
@@ -71,8 +71,13 @@ class PaqueteDAO{
         $stmt->execute([':num_paquete' => $numPaquete]);
         $fila = $stmt->fetch(PDO::FETCH_ASSOC);
         
-        return $fila ? Paquete::desdeFila($fila) : null;
-    }
+        $paquete = null;
+        if ($fila) {
+            $paquete = Paquete::desdeFila($fila);
+        }
+        
+        return $paquete;
+        }
 
 }
     

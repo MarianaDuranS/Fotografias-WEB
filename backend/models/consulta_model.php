@@ -13,12 +13,13 @@ class Consulta{
     private $idFotografoTentativo;
     private $idPaqueteTentativo;
     private $estimacion;
+    private $activo;
 
     public function __construct($idConsulta = null, $fechaConsulta = null, $idCliente = null, 
                                 $servicioSolicitado = null, $fechaEventoSolicitado = null, 
                                 $horaEventoSolicitado = null, $locacion = null, 
                                 $idFotografoTentativo = null, $idPaqueteTentativo = null, 
-                                $estimacion = null) {
+                                $estimacion = null, $activo=1) {
         $this->idConsulta = $idConsulta;
         $this->fechaConsulta = $fechaConsulta;
         $this->idCliente = $idCliente;
@@ -29,6 +30,7 @@ class Consulta{
         $this->idFotografoTentativo = $idFotografoTentativo;
         $this->idPaqueteTentativo = $idPaqueteTentativo;
         $this->estimacion = $estimacion;
+        $this->activo= $activo;
     }
 
     public function getIdConsulta() { return $this->idConsulta; }
@@ -41,6 +43,7 @@ class Consulta{
     public function getIdFotografoTentativo() { return $this->idFotografoTentativo; }
     public function getIdPaqueteTentativo() { return $this->idPaqueteTentativo; }
     public function getEstimacion() { return $this->estimacion; }
+    public function getActivo(){return $this->activo;}
 
 
     public function setIdConsulta($v) { $this->idConsulta = $v; }
@@ -53,12 +56,13 @@ class Consulta{
     public function setIdFotografoTentativo($v) { $this->idFotografoTentativo = $v; }
     public function setIdPaqueteTentativo($v) { $this->idPaqueteTentativo = $v; }
     public function setEstimacion($v) { $this->estimacion = $v; }
+    public function setActivo($v){$this->activo=$v;}
     
      public static function desdeFila($fila) {
         return new Consulta(
             $fila['id_consulta'], $fila['fecha_consulta'], $fila['id_cliente'],
             $fila['servicio_solicitado'], $fila['fecha_evento_solicitado'], $fila['hora_evento_solicitado'],
-            $fila['locacion'], $fila['id_fotografo_tentativo'], $fila['id_paquete_tentativo'], $fila['estimacion']
+            $fila['locacion'], $fila['id_fotografo_tentativo'], $fila['id_paquete_tentativo'], $fila['estimacion'],$fila['activo']??1
         );
     }
 
@@ -66,7 +70,7 @@ class Consulta{
         return new Consulta(
             $d['ic'] ?? null, $d['fc'] ?? null, $d['icli'] ?? null, $d['ss'] ?? null,
             $d['fes'] ?? null, $d['hes'] ?? null, $d['loc'] ?? null, $d['ift'] ?? null, 
-            $d['ipt'] ?? null, $d['est'] ?? null
+            $d['ipt'] ?? null, $d['est'] ?? null, $d ['act'] ?? 1
         );
     }
 
@@ -76,7 +80,7 @@ class Consulta{
             'ss' => $this->servicioSolicitado, 'fes' => $this->fechaEventoSolicitado, 
             'hes' => $this->horaEventoSolicitado, 'loc' => $this->locacion, 
             'ift' => $this->idFotografoTentativo, 'ipt' => $this->idPaqueteTentativo, 
-            'est' => $this->estimacion
+            'est' => $this->estimacion, 'act' => $this->activo
         ];
     }
 }

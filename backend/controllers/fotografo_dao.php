@@ -26,7 +26,7 @@ class FotografoDAO{
             ':tipoFotografo' => $f->getTipoFotografo()
         ]);
 
-         return $res ? $this->conexion->lastInsertId() : false;
+         return $res;
     }
     //BAJAS
     public function eliminarFotografo($idFotografo){
@@ -84,7 +84,12 @@ class FotografoDAO{
         $stmt->execute([':id_fotografo' => $idFotografo]);
         $fila = $stmt->fetch(PDO::FETCH_ASSOC);
         
-        return $fila ? Fotografo::desdeFila($fila) : null;
+        $fotografo = null;
+        if ($fila) {
+            $fotografo = Fotografo::desdeFila($fila);
+        }
+        
+        return $fotografo;
     }
 }
 ?>
